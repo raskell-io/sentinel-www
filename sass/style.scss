@@ -1546,7 +1546,7 @@ img {
     gap: var(--z-space-3) var(--z-space-8);
     padding-top: var(--z-space-6);
     // keep clear of the page-peel corner
-    padding-right: 64px;
+    padding-right: 80px;
     border-top: 1px solid var(--z-border);
 
     p {
@@ -1586,68 +1586,51 @@ img {
 }
 
 // Page peel / folded corner linking to Learn You The Web
-@keyframes peelHint {
-    0%, 100% {
-        box-shadow: 2px 2px 8px rgb(var(--z-shadow-rgb) / 0.25), 1px 1px 3px rgb(var(--z-shadow-rgb) / 0.12);
-    }
-    50% {
-        box-shadow: 4px 4px 12px rgb(var(--z-shadow-rgb) / 0.35), 2px 2px 5px rgb(var(--z-shadow-rgb) / 0.18);
-    }
+//
+// A dog-ear: the footer's bottom-right corner is folded back along the
+// diagonal. The flap (back of the page) lies over the top-left half; the
+// bottom-right half shows what is underneath. The flap lives in its own
+// element so its drop shadow survives: a shadow on an element with a
+// clip-path is clipped away with it, so the shadow is a filter on the parent.
+@keyframes peelLift {
+    0%, 70%, 100% { width: 60px; height: 60px; }
+    80% { width: 74px; height: 74px; }
+    88% { width: 66px; height: 66px; }
 }
 
 .page-peel {
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 55px;
-    height: 55px;
+    width: 60px;
+    height: 60px;
     z-index: 10;
     text-decoration: none;
-    transition: width var(--z-duration-slow) linear, height var(--z-duration-slow) linear;
+    animation: peelLift 6s var(--z-ease-standard) 2s infinite;
+    transition: width var(--z-duration-slow) var(--z-ease-standard),
+                height var(--z-duration-slow) var(--z-ease-standard);
 
-    // The revealed image underneath (what you see when page is peeled)
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+
+    // What is underneath, darkened near the crease where the flap shades it
     &::before {
         content: '';
         position: absolute;
-        bottom: 0;
-        right: 0;
-        width: 100%;
-        height: 100%;
-        background-image: url('/img/learn-you-the-web.avif');
-        background-size: 140px 140px;
-        background-position: bottom right;
-        background-repeat: no-repeat;
-        clip-path: polygon(100% 0, 100% 100%, 0 100%, 52% 48%);
-        z-index: 1;
-    }
-
-    // The curled page corner (the fold itself - pointing top-left)
-    &::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(315deg, var(--z-surface-raised) 0%, var(--z-border) 100%);
-        clip-path: polygon(0 0, 100% 0, 52% 48%, 0 100%);
-        box-shadow: 2px 2px 8px rgb(var(--z-shadow-rgb) / 0.25), 1px 1px 3px rgb(var(--z-shadow-rgb) / 0.12);
-        z-index: 2;
-        animation: peelHint 3s ease-in-out infinite;
-
-        @media (prefers-reduced-motion: reduce) {
-            animation: none;
-        }
+        inset: 0;
+        background:
+            linear-gradient(135deg, rgb(0 0 0 / 0.55) 50%, rgb(0 0 0 / 0.15) 62%, rgb(0 0 0 / 0) 78%),
+            url('/img/learn-you-the-web.avif') bottom right / 170px 170px no-repeat,
+            var(--z-link);
+        clip-path: polygon(100% 0, 100% 100%, 0 100%);
     }
 
     &:hover,
     &:focus-visible {
-        width: 120px;
-        height: 120px;
-
-        &::after {
-            animation: none;
-        }
+        width: 150px;
+        height: 150px;
+        animation: none;
     }
 
     &:hover .page-peel-tooltip,
@@ -1655,6 +1638,41 @@ img {
         opacity: 1;
         visibility: visible;
         transform: translateY(0);
+    }
+}
+
+// Shadow holder for the flap
+.page-peel-flap {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(-3px -3px 4px rgb(var(--z-shadow-rgb) / 0.30))
+            drop-shadow(-1px -1px 1px rgb(var(--z-shadow-rgb) / 0.20));
+    pointer-events: none;
+
+    // The flap itself: back of the page, lit at its tip, shaded toward the crease
+    // (--peel-paper sits between the footer and the strong border colour, so it
+    // stands off the footer in both themes)
+    &::before {
+        --peel-paper: color-mix(in srgb, var(--z-surface-raised), var(--z-border-strong) 30%);
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--peel-paper), #fff 12%) 0%,
+            var(--peel-paper) 30%,
+            color-mix(in srgb, var(--peel-paper), #000 15%) 47%,
+            color-mix(in srgb, var(--peel-paper), #000 25%) 50%
+        );
+        clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+
+    // Crease highlight along the fold line
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, transparent 49.2%, rgb(255 255 255 / 0.35) 50%, transparent 50.8%);
     }
 }
 
