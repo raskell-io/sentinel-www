@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://zentinelproxy.io">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zentinelproxy/design/main/marks/lockup/zentinel-lockup-dark.svg">
-      <img alt="Zentinel" src="https://raw.githubusercontent.com/zentinelproxy/design/main/marks/lockup/zentinel-lockup-light.svg" height="52">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zentinelproxy/design/main/marks/readme/zentinelproxy.io-dark.webp">
+      <img alt="zentinelproxy.io: The website, playground and converter." src="https://raw.githubusercontent.com/zentinelproxy/design/main/marks/readme/zentinelproxy.io-light.webp">
     </picture>
   </a>
 </p>
@@ -29,6 +29,10 @@ pages that run Zentinel code in the browser as WebAssembly: the
 the [converter](https://zentinelproxy.io/converter/) (nginx, HAProxy, Traefik,
 Caddy and Envoy to KDL). The documentation and the agent registry are separate
 sites with their own repositories (see [Related](#related)).
+
+<p align="center">
+  <a href="https://zentinelproxy.io"><img alt="The zentinelproxy.io home page with the shisa and the install command." src=".github/assets/home.webp" width="760"></a>
+</p>
 
 ## Quick start
 
