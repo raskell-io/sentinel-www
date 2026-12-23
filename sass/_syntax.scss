@@ -1,7 +1,9 @@
 // Syntax highlighting for Zola's class-based output (`style = "class"` in
-// config.toml; giallo in Zola 0.22+ emits `.z-*` scope classes on spans inside
-// `pre.z-code`). Colours come from the token ramps, chosen per theme so every
-// role keeps at least 4.5:1 on --z-code-bg (dark #1f161e, light #f3edf2).
+// config.toml). zentinel-syntax.json groups the scopes and gives each group a
+// placeholder colour; Zola numbers the groups in the order of those colours
+// (.z-1, .z-2, ...) on spans inside `pre.z-code`. The real colours are here,
+// from the token ramps, chosen per theme so every role keeps at least 4.5:1
+// on --z-code-bg (dark #1f161e, light #f3edf2).
 // The --syn-* names are local to this file.
 
 :root,
@@ -49,40 +51,18 @@
 .z-hl { background-color: var(--syn-hl); }
 .giallo-ln { color: var(--syn-comment); }
 
-.z-comment,
-.z-punctuation.z-definition.z-comment,
-.z-string.z-comment { color: var(--syn-comment); font-style: italic; }
+// Numbers follow the order of the groups in zentinel-syntax.json.
+.z-1 { color: var(--syn-comment); font-style: italic; }
+.z-2 { color: var(--syn-keyword); }
+.z-3 { color: var(--syn-string); }
+.z-4 { color: var(--syn-constant); }
+.z-5 { color: var(--syn-entity); }
+.z-6 { color: var(--syn-tag); }
+.z-7 { color: var(--syn-variable); }
+.z-8 { color: var(--syn-invalid); }
 
-.z-keyword,
-.z-storage,
-.z-storage.z-type { color: var(--syn-keyword); }
-
-.z-string,
-.z-punctuation.z-definition.z-string,
-.z-markup.z-inserted,
-.z-markup.z-quote { color: var(--syn-string); }
-
-.z-constant,
-.z-support,
-.z-variable.z-language,
-.z-meta.z-property-name,
-.z-markup.z-inline.z-raw { color: var(--syn-constant); }
-
-.z-entity,
-.z-entity.z-name,
-.z-markup.z-heading { color: var(--syn-entity); }
-
-.z-entity.z-name.z-tag { color: var(--syn-tag); }
-
-.z-variable,
-.z-variable.z-other,
-.z-variable.z-parameter { color: var(--syn-variable); }
-
-.z-invalid,
-.z-message.z-error,
-.z-markup.z-deleted { color: var(--syn-invalid); }
-
-.z-markup.z-bold { font-weight: var(--z-weight-bold); }
-.z-markup.z-italic { font-style: italic; }
-.z-markup.z-underline { text-decoration: underline; }
-.z-markup.z-strikethrough { text-decoration: line-through; }
+.z-b { font-weight: var(--z-weight-bold); }
+.z-i { font-style: italic; }
+.z-u { text-decoration: underline; }
+.z-s { text-decoration: line-through; }
+.z-us { text-decoration: underline line-through; }

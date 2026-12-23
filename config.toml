@@ -16,6 +16,8 @@ feed_filenames = ["atom.xml"]
 # Build options
 build_search_index = true
 minify_html = true
+# Posts show {{placeholders}} in code; no page uses template code.
+skip_content_templating = ["**/*.md"]
 
 # Taxonomies for agent tagging
 taxonomies = [
@@ -29,9 +31,10 @@ external_links_no_follow = true
 external_links_no_referrer = true
 
 [markdown.highlighting]
+# The theme file only groups the scopes; the colours are in sass/_syntax.scss.
 style = "class"
-dark_theme = "github-dark"
-light_theme = "github-light"
+theme = "zentinel"
+extra_themes = ["zentinel-syntax.json"]
 
 [slugify]
 paths = "on"

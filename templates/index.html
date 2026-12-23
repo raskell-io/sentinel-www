@@ -450,7 +450,7 @@
             <p>Engineering notes from the Zentinel project</p>
         </div>
         <div class="latest-blog-grid">
-            {% for page in blog.pages | slice(end=3) %}
+            {% for page in blog.pages[:3] %}
             <a href="{{ page.permalink | safe }}" class="latest-blog-card">
                 {% if page.date %}
                 <time class="latest-blog-card__date" datetime="{{ page.date | date(format='%Y-%m-%d') }}">
@@ -463,7 +463,7 @@
                 {% endif %}
                 {% if page.taxonomies.tags %}
                 <div class="latest-blog-card__tags">
-                    {% for tag in page.taxonomies.tags | slice(end=3) %}
+                    {% for tag in page.taxonomies.tags[:3] %}
                     <span class="latest-blog-card__tag">{{ tag }}</span>
                     {% endfor %}
                 </div>

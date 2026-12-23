@@ -1,0 +1,135 @@
+{
+  "name": "zentinel",
+  "type": "dark",
+  "colors": {
+    "editor.foreground": "#000000",
+    "editor.background": "#ffffff"
+  },
+  "tokenColors": [
+    {
+      "name": "comment",
+      "scope": [
+        "comment",
+        "punctuation.definition.comment",
+        "string.comment"
+      ],
+      "settings": {
+        "foreground": "#000001"
+      }
+    },
+    {
+      "name": "keyword",
+      "scope": [
+        "keyword",
+        "storage",
+        "storage.type"
+      ],
+      "settings": {
+        "foreground": "#000002"
+      }
+    },
+    {
+      "name": "string",
+      "scope": [
+        "string",
+        "punctuation.definition.string",
+        "markup.inserted",
+        "markup.quote"
+      ],
+      "settings": {
+        "foreground": "#000003"
+      }
+    },
+    {
+      "name": "constant",
+      "scope": [
+        "constant",
+        "support",
+        "variable.language",
+        "meta.property-name",
+        "markup.inline.raw"
+      ],
+      "settings": {
+        "foreground": "#000004"
+      }
+    },
+    {
+      "name": "entity",
+      "scope": [
+        "entity",
+        "entity.name",
+        "markup.heading"
+      ],
+      "settings": {
+        "foreground": "#000005"
+      }
+    },
+    {
+      "name": "tag",
+      "scope": [
+        "entity.name.tag"
+      ],
+      "settings": {
+        "foreground": "#000006"
+      }
+    },
+    {
+      "name": "variable",
+      "scope": [
+        "variable",
+        "variable.other",
+        "variable.parameter"
+      ],
+      "settings": {
+        "foreground": "#000007"
+      }
+    },
+    {
+      "name": "invalid",
+      "scope": [
+        "invalid",
+        "message.error",
+        "markup.deleted"
+      ],
+      "settings": {
+        "foreground": "#000008"
+      }
+    },
+    {
+      "name": "bold",
+      "scope": [
+        "markup.bold"
+      ],
+      "settings": {
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "italic",
+      "scope": [
+        "markup.italic"
+      ],
+      "settings": {
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "underline",
+      "scope": [
+        "markup.underline"
+      ],
+      "settings": {
+        "fontStyle": "underline"
+      }
+    },
+    {
+      "name": "strikethrough",
+      "scope": [
+        "markup.strikethrough"
+      ],
+      "settings": {
+        "fontStyle": "strikethrough"
+      }
+    }
+  ]
+}

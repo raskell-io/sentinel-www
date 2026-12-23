@@ -12,18 +12,18 @@
     {%- set meta_title = config.title -%}
     {%- set meta_description = config.description -%}
     {%- if page -%}
-        {%- if page.title -%}{%- set meta_title = page.title -%}{%- endif -%}
-        {%- if page.description -%}{%- set meta_description = page.description -%}{%- endif -%}
+        {%- if page?.title -%}{%- set meta_title = page?.title -%}{%- endif -%}
+        {%- if page?.description -%}{%- set meta_description = page?.description -%}{%- endif -%}
     {%- elif section -%}
-        {%- if section.title -%}{%- set meta_title = section.title -%}{%- endif -%}
-        {%- if section.description -%}{%- set meta_description = section.description -%}{%- endif -%}
+        {%- if section?.title -%}{%- set meta_title = section?.title -%}{%- endif -%}
+        {%- if section?.description -%}{%- set meta_description = section?.description -%}{%- endif -%}
     {%- endif %}
     <title>{% block title %}{{ meta_title }}{% endblock %}</title>
     <meta name="description" content="{% block description %}{{ meta_description }}{% endblock %}">
-    {% if page.taxonomies.tags %}
-    <meta name="keywords" content="{{ page.taxonomies.tags | join(sep=', ') }}">
-    {% elif section.extra.keywords %}
-    <meta name="keywords" content="{{ section.extra.keywords }}">
+    {% if page?.taxonomies?.tags %}
+    <meta name="keywords" content="{{ page?.taxonomies?.tags | join(sep=', ') }}">
+    {% elif section?.extra?.keywords %}
+    <meta name="keywords" content="{{ section?.extra?.keywords }}">
     {% elif config.extra.keywords %}
     <meta name="keywords" content="{{ config.extra.keywords }}">
     {% endif %}
@@ -55,15 +55,15 @@
     <meta property="og:image:alt" content="{% block og_image_alt %}{{ config.title }} - {{ config.description }}{% endblock %}">
     <meta property="og:site_name" content="{{ config.title }}">
     <meta property="og:locale" content="{{ lang | default(value='en') | replace(from='-', to='_') }}">
-    {% if page.date %}
-    <meta property="article:published_time" content="{{ page.date | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00">
+    {% if page?.date %}
+    <meta property="article:published_time" content="{{ page?.date | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00">
     {% endif %}
-    {% if page.updated %}
-    <meta property="article:modified_time" content="{{ page.updated | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00">
+    {% if page?.updated %}
+    <meta property="article:modified_time" content="{{ page?.updated | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00">
     {% endif %}
-    {% if page.taxonomies.tags %}
-    <meta property="article:section" content="{{ page.taxonomies.tags[0] }}">
-    {% for tag in page.taxonomies.tags %}
+    {% if page?.taxonomies?.tags %}
+    <meta property="article:section" content="{{ page?.taxonomies?.tags[0] }}">
+    {% for tag in page?.taxonomies?.tags %}
     <meta property="article:tag" content="{{ tag }}">
     {% endfor %}
     {% endif %}
@@ -188,19 +188,19 @@
                     "@id": "{{ config.base_url | safe }}/#website"
                 },
                 "inLanguage": "{{ lang | default(value='en') }}"
-                {% if page.date %},
-                "datePublished": "{{ page.date | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00"
+                {% if page?.date %},
+                "datePublished": "{{ page?.date | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00"
                 {% endif %}
-                {% if page.updated %},
-                "dateModified": "{{ page.updated | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00"
+                {% if page?.updated %},
+                "dateModified": "{{ page?.updated | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00"
                 {% endif %}
             }
             {% if page %},
             {
                 "@type": "Article",
                 "@id": "{{ current_url | safe }}/#article",
-                "headline": "{{ page.title }}",
-                "description": "{{ page.description | default(value=config.description) }}",
+                "headline": "{{ page?.title }}",
+                "description": "{{ page?.description | default(value=config.description) }}",
                 "url": "{{ current_url | safe }}",
                 "isPartOf": {
                     "@id": "{{ current_url | safe }}/#webpage"
@@ -216,17 +216,17 @@
                 "publisher": {
                     "@id": "{{ config.base_url | safe }}/#organization"
                 }
-                {% if page.date %},
-                "datePublished": "{{ page.date | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00"
+                {% if page?.date %},
+                "datePublished": "{{ page?.date | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00"
                 {% endif %}
-                {% if page.updated %},
-                "dateModified": "{{ page.updated | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00"
+                {% if page?.updated %},
+                "dateModified": "{{ page?.updated | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00"
                 {% endif %}
-                {% if page.taxonomies.tags %},
-                "keywords": "{{ page.taxonomies.tags | join(sep=', ') }}"
+                {% if page?.taxonomies?.tags %},
+                "keywords": "{{ page?.taxonomies?.tags | join(sep=', ') }}"
                 {% endif %}
-                {% if page.word_count %},
-                "wordCount": {{ page.word_count }}
+                {% if page?.word_count %},
+                "wordCount": {{ page?.word_count }}
                 {% endif %}
             }
             {% endif %}
