@@ -18,6 +18,3 @@ Thumbs.db
 # Backup files
 *.bak
 *.backup
-
-# Written by zola 0.22 builds; the site styles highlighting in sass/_syntax.scss
-static/giallo-*.css

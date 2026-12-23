@@ -162,6 +162,8 @@
     const allResults = searchIndex.search(query, {
       fields: {
         title: { boost: 2 },
+        description: { boost: 1 },
+        path: { boost: 1 },
         body: { boost: 1 }
       },
       expand: true
